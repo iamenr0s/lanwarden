@@ -11,6 +11,8 @@ ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
 
 # arp-scan: discovery. iproute2: interface/network suggestions. libcap2-bin: setcap.
 RUN apt-get update \
+ # pick up Debian security fixes the base image has not been rebuilt with yet
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends arp-scan iproute2 libcap2-bin zlib1g \
  && rm -rf /var/lib/apt/lists/* \
  # lets the unprivileged app user open raw sockets, and only through this binary
