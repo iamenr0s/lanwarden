@@ -24,7 +24,7 @@ function ServerFacts({ s }: { s: AdGuardServer }) {
     <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
       {rows.map(([k, v]) => (
         <div key={k}>
-          <dt className="text-slate-500">{k}</dt>
+          <dt className="text-muted-foreground">{k}</dt>
           <dd className="font-medium">{v}</dd>
         </div>
       ))}
@@ -38,7 +38,7 @@ function StatusCard({ h }: { h: AdGuardHealth | null }) {
       {!h ? (
         <Loading />
       ) : !h.configured ? (
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted-foreground">
           Not configured yet. LanWarden works without it; AdGuard adds DHCP names, DNS activity and per-device DNS history.
         </p>
       ) : h.reachable && h.server ? (
@@ -60,7 +60,7 @@ function TestResultCard({ result }: { result: AdGuardTestResult }) {
         <div className="space-y-3">
           <p role="status" className="text-sm font-medium text-online">Connection successful</p>
           <ServerFacts s={result.server} />
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             {result.dhcp_enabled === null ? "DHCP info unavailable" : `DHCP ${result.dhcp_enabled ? "enabled" : "disabled"}, ${result.dhcp_leases ?? 0} leases`}
             {result.configured_clients !== null && ` · ${result.configured_clients} configured clients`}
           </p>
@@ -68,7 +68,7 @@ function TestResultCard({ result }: { result: AdGuardTestResult }) {
       ) : (
         <div className="space-y-1">
           <ErrorBox message={result.error?.message ?? "Connection failed"} />
-          {result.error && KIND_HELP[result.error.kind] && <p className="text-sm text-slate-500">{KIND_HELP[result.error.kind]}</p>}
+          {result.error && KIND_HELP[result.error.kind] && <p className="text-sm text-muted-foreground">{KIND_HELP[result.error.kind]}</p>}
         </div>
       )}
     </Card>
@@ -136,7 +136,7 @@ export default function AdGuard() {
 
   return (
     <div className="max-w-3xl space-y-6">
-      <h1 className="text-2xl font-semibold">AdGuard Home</h1>
+      <h1 className="text-base font-semibold">AdGuard Home</h1>
 
       <StatusCard h={health.data} />
 
@@ -166,7 +166,7 @@ export default function AdGuard() {
           <div className="mt-4">
             <Toggle label="Verify TLS certificate" checked={verifyTls} onChange={setVerifyTls} />
           </div>
-          <p className="mt-3 text-xs text-slate-500">
+          <p className="mt-3 text-xs text-muted-foreground">
             The password is encrypted on the server and never sent back to the browser. Turn on AdGuard discovery under Settings →
             Discovery sources.
           </p>

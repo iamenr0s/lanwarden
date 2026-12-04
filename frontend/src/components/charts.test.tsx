@@ -1,32 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BarList, COLORS, Donut, LineChart } from "./charts";
-
-describe("Donut", () => {
-  const segments = [
-    { label: "Online", value: 6, color: COLORS.online },
-    { label: "Offline", value: 3, color: COLORS.offline },
-    { label: "Not seen yet", value: 0, color: "#94a3b8" },
-  ];
-
-  it("summarises the parts for screen readers and lists a legend", () => {
-    render(<Donut segments={segments} centerLabel="devices" />);
-    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("6 online, 3 offline, 0 not seen yet");
-    expect(screen.getByText("Online").nextSibling?.textContent).toBe("6");
-  });
-
-  it("draws one arc per non-empty segment", () => {
-    const { container } = render(<Donut segments={segments} centerLabel="devices" />);
-    // the track plus two arcs; the zero-value segment is skipped
-    expect(container.querySelectorAll("circle")).toHaveLength(3);
-  });
-
-  it("says so when there is nothing to show", () => {
-    const { container } = render(<Donut segments={segments.map((s) => ({ ...s, value: 0 }))} centerLabel="devices" />);
-    expect(screen.getByRole("img").getAttribute("aria-label")).toBe("No devices");
-    expect(container.querySelectorAll("circle")).toHaveLength(1);
-  });
-});
+import { BarList, LineChart } from "./charts";
 
 describe("BarList", () => {
   it("scales bars against the largest value and prints the numbers", () => {

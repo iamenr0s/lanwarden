@@ -54,12 +54,12 @@ export default function ScanCard({ onFinished }: { onFinished: () => void }) {
           {state?.running ? (
             <span>Scanning…</span>
           ) : last ? (
-            <span className="text-slate-500">
+            <span className="text-muted-foreground">
               Last scan {timeAgo(last.finished_at ?? last.started_at)}
               {last.summary && ` · ${last.summary.observed} seen, ${last.summary.discovered} new`}
             </span>
           ) : (
-            <span className="text-slate-500">No scan has run yet.</span>
+            <span className="text-muted-foreground">No scan has run yet.</span>
           )}
         </div>
         <button className={btnCls} onClick={start} disabled={state?.running}>
@@ -69,7 +69,7 @@ export default function ScanCard({ onFinished }: { onFinished: () => void }) {
       {error && <div className="mt-3"><ErrorBox message={error} /></div>}
       {last?.error && <div className="mt-3"><ErrorBox message={last.error} /></div>}
       {problems.length > 0 && (
-        <ul className="mt-3 space-y-1 text-sm text-amber-700 dark:text-amber-400">
+        <ul className="mt-3 space-y-1 text-sm text-warn">
           {problems.map((p) => (
             <li key={p.name}>
               <span className="font-medium">{p.name}:</span> {p.error}

@@ -59,10 +59,11 @@ describe("Dashboard", () => {
     expect(await screen.findByText("No scan has run yet.")).toBeTruthy(); // scan card
   });
 
-  it("derives the 'not seen yet' share of the donut", async () => {
+  it("derives the 'not seen yet' share of the presence bar", async () => {
     mockApi(routes());
     renderAt(<Dashboard />);
-    expect((await screen.findByRole("img", { name: /6 online, 3 offline, 1 not seen yet/ })).tagName).toBe("svg");
+    expect(await screen.findByRole("img", { name: "6 online, 3 offline, 1 not seen yet" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Not seen yet/ }).textContent).toContain("1");
   });
 
   it("guides a first-time user when there are no devices", async () => {

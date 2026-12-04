@@ -77,7 +77,7 @@ export default function Devices() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Devices</h1>
+      <h1 className="text-base font-semibold">Devices</h1>
 
       <input
         className={`${inputCls} max-w-md`}
@@ -98,8 +98,8 @@ export default function Devices() {
               onClick={() => update({ [c.key]: active ? null : c.value })}
               className={`rounded-full border px-3 py-1 text-sm ${
                 active
-                  ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                  : "border-slate-300 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                  ? "border-branch bg-branch/15 text-branch"
+                  : "border-input text-muted-foreground hover:bg-accent"
               }`}
             >
               {c.label}
@@ -107,12 +107,12 @@ export default function Devices() {
           );
         })}
         {params.get("group") && (
-          <button onClick={() => update({ group: null })} className="rounded-full border border-slate-300 px-3 py-1 text-sm dark:border-slate-700">
+          <button onClick={() => update({ group: null })} className="rounded-full border border-input px-3 py-1 text-sm">
             Group: {params.get("group")} ✕
           </button>
         )}
         {params.get("type") && (
-          <button onClick={() => update({ type: null })} className="rounded-full border border-slate-300 px-3 py-1 text-sm dark:border-slate-700">
+          <button onClick={() => update({ type: null })} className="rounded-full border border-input px-3 py-1 text-sm">
             Type: {params.get("type")} ✕
           </button>
         )}
@@ -123,9 +123,9 @@ export default function Devices() {
 
       {data && (
         <>
-          <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="overflow-x-auto rounded-lg border border-border bg-card">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 text-xs uppercase text-slate-500 dark:border-slate-800">
+              <thead className="border-b border-border text-xs uppercase text-muted-foreground">
                 <tr>
                   {COLUMNS.map((c, i) => (
                     <th
@@ -135,7 +135,7 @@ export default function Devices() {
                       className={`px-3 py-2 font-medium ${c.cls ?? ""}`}
                     >
                       {c.sort ? (
-                        <button onClick={() => toggleSort(c.sort!)} className="uppercase hover:text-slate-900 dark:hover:text-slate-100">
+                        <button onClick={() => toggleSort(c.sort!)} className="uppercase hover:text-foreground">
                           {c.label} {c.sort === sort ? (order === "asc" ? "↑" : "↓") : ""}
                         </button>
                       ) : (
@@ -145,34 +145,34 @@ export default function Devices() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-border">
                 {data.items.map((d) => (
-                  <tr key={d.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                  <tr key={d.id} className="hover:bg-accent">
                     <td className="px-3 py-2"><StatusDot device={d} /></td>
                     <td className="px-3 py-2">
                       <Link to={`/devices/${d.id}`} className="font-medium hover:underline">
                         {d.is_favorite && <span aria-label="Favorite" className="mr-1 text-warn">★</span>}
                         {d.display_name}
                       </Link>
-                      {d.is_randomized_mac && <span title="Locally administered (private/randomised) MAC address: says little about the hardware" className="ml-2 rounded-full bg-slate-500/15 px-2 py-0.5 text-xs text-slate-500">private MAC</span>}
+                      {d.is_randomized_mac && <span title="Locally administered (private/randomised) MAC address: says little about the hardware" className="ml-2 rounded-full bg-offline/15 px-2 py-0.5 text-xs text-muted-foreground">private MAC</span>}
                       {!d.is_known && <span className="ml-2 align-middle"><StatusBadge device={d.status === "NEW" ? d : { ...d, status: "UNKNOWN" }} /></span>}
                     </td>
-                    <td className="hidden px-3 py-2 text-slate-500 lg:table-cell">{d.hostname ?? "—"}</td>
+                    <td className="hidden px-3 py-2 text-muted-foreground lg:table-cell">{d.hostname ?? "—"}</td>
                     <td className="px-3 py-2 font-mono text-xs">{d.current_ip ?? "—"}</td>
                     <td className="hidden px-3 py-2 font-mono text-xs md:table-cell">{d.mac_address ?? "—"}</td>
                     <td className="hidden px-3 py-2 xl:table-cell">{d.effective_vendor ?? "—"}</td>
-                    <td className="hidden px-3 py-2 lg:table-cell">{d.effective_type ?? "—"}{!d.device_type && d.type_guess && <span title="Guessed from vendor and hostname; set a type on the device to override" className="ml-1 text-xs text-slate-500">(auto)</span>}</td>
-                    <td className="px-3 py-2 text-slate-500">{timeAgo(d.last_seen)}</td>
-                    <td className="hidden px-3 py-2 text-slate-500 xl:table-cell">{timeAgo(d.first_seen)}</td>
+                    <td className="hidden px-3 py-2 lg:table-cell">{d.effective_type ?? "—"}{!d.device_type && d.type_guess && <span title="Guessed from vendor and hostname; set a type on the device to override" className="ml-1 text-xs text-muted-foreground">(auto)</span>}</td>
+                    <td className="px-3 py-2 text-muted-foreground">{timeAgo(d.last_seen)}</td>
+                    <td className="hidden px-3 py-2 text-muted-foreground xl:table-cell">{timeAgo(d.first_seen)}</td>
                   </tr>
                 ))}
                 {data.items.length === 0 && (
                   <tr>
-                    <td colSpan={COLUMNS.length} className="px-3 py-8 text-center text-slate-500">
+                    <td colSpan={COLUMNS.length} className="px-3 py-8 text-center text-muted-foreground">
                       {[...params.keys()].some((k) => !["sort", "order", "page"].includes(k)) ? (
                         "No devices match these filters."
                       ) : (
-                        <>No devices yet. Run a scan from the <Link to="/" className="text-emerald-600 hover:underline dark:text-emerald-400">Dashboard</Link>.</>
+                        <>No devices yet. Run a scan from the <Link to="/" className="text-branch hover:underline">Dashboard</Link>.</>
                       )}
                     </td>
                   </tr>
@@ -181,11 +181,11 @@ export default function Devices() {
             </table>
           </div>
 
-          <div className="flex items-center justify-between text-sm text-slate-500">
+          <div className="flex items-center justify-between text-sm text-muted-foreground">
             <span>{data.total} device{data.total === 1 ? "" : "s"}</span>
             <span className="flex gap-2">
-              <button disabled={page === 0} onClick={() => update({ page: String(page - 1) })} className="rounded-sm border border-slate-300 px-3 py-1 disabled:opacity-40 dark:border-slate-700">Previous</button>
-              <button disabled={(page + 1) * PAGE_SIZE >= data.total} onClick={() => update({ page: String(page + 1) })} className="rounded-sm border border-slate-300 px-3 py-1 disabled:opacity-40 dark:border-slate-700">Next</button>
+              <button disabled={page === 0} onClick={() => update({ page: String(page - 1) })} className="rounded-sm border border-input px-3 py-1 disabled:opacity-40">Previous</button>
+              <button disabled={(page + 1) * PAGE_SIZE >= data.total} onClick={() => update({ page: String(page + 1) })} className="rounded-sm border border-input px-3 py-1 disabled:opacity-40">Next</button>
             </span>
           </div>
         </>

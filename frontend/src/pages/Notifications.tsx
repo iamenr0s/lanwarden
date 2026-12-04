@@ -114,17 +114,17 @@ function DeliveriesCard({ data }: { data: Delivery[] | null }) {
   return (
     <Card title="Recent deliveries">
       {!data ? <Loading /> : data.length === 0 ? (
-        <p className="text-sm text-slate-500">Nothing sent since the server started.</p>
+        <p className="text-sm text-muted-foreground">Nothing sent since the server started.</p>
       ) : (
-        <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+        <ul className="divide-y divide-border text-sm">
           {data.map((d) => (
             <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
               <span>
                 <span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full ${d.ok ? "bg-online" : "bg-down"}`} aria-label={d.ok ? "Sent" : "Failed"} role="img" />
-                {d.rule_name} <span className="text-slate-500">· {d.events === 0 ? "test" : `${d.events} event${d.events === 1 ? "" : "s"}`}</span>
-                {d.error && <span className="ml-2 text-red-600 dark:text-red-400">{d.error}</span>}
+                {d.rule_name} <span className="text-muted-foreground">· {d.events === 0 ? "test" : `${d.events} event${d.events === 1 ? "" : "s"}`}</span>
+                {d.error && <span className="ml-2 text-down">{d.error}</span>}
               </span>
-              <span className="text-slate-500">{timeAgo(d.time)}</span>
+              <span className="text-muted-foreground">{timeAgo(d.time)}</span>
             </li>
           ))}
         </ul>
@@ -187,7 +187,7 @@ export default function Notifications() {
   return (
     <div className="max-w-4xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Notifications</h1>
+        <h1 className="text-base font-semibold">Notifications</h1>
         {!form && (
           <button className={btnCls} onClick={() => { setForm(blank()); setError(null); }}>
             New rule
@@ -228,7 +228,7 @@ export default function Notifications() {
           <Card title={form.provider === "email" ? "SMTP server" : "Webhook"}>
             <ProviderFields form={form} set={set} secretSet={secretSet} urlHint={String(editing?.config.url_hint ?? "")} />
             <div className="mt-4"><Toggle label="Verify TLS certificate" checked={form.verify_tls} onChange={(v) => set("verify_tls", v)} /></div>
-            <p className="mt-3 text-xs text-slate-500">Secrets are encrypted on the server and never sent back to the browser.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Secrets are encrypted on the server and never sent back to the browser.</p>
           </Card>
 
           {error && <ErrorBox message={error} />}
@@ -242,16 +242,16 @@ export default function Notifications() {
       <Card title="Rules">
         {rules.error && <ErrorBox message={rules.error} />}
         {!rules.data ? <Loading /> : rules.data.length === 0 ? (
-          <p className="text-sm text-slate-500">No rules yet. Create one to get alerted about new devices and always-connected devices going down.</p>
+          <p className="text-sm text-muted-foreground">No rules yet. Create one to get alerted about new devices and always-connected devices going down.</p>
         ) : (
-          <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+          <ul className="divide-y divide-border">
             {rules.data.map((r) => (
               <li key={r.id} className="space-y-2 py-3 text-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span>
                     <span className="font-medium">{r.name}</span>
-                    <span className="ml-2 rounded-full bg-slate-500/15 px-2 py-0.5 text-xs">{r.provider}</span>
-                    {!r.enabled && <span className="ml-2 text-xs text-slate-500">disabled</span>}
+                    <span className="ml-2 rounded-full bg-offline/15 px-2 py-0.5 text-xs">{r.provider}</span>
+                    {!r.enabled && <span className="ml-2 text-xs text-muted-foreground">disabled</span>}
                   </span>
                   <span className="flex gap-2">
                     <button className={btnGhostCls} onClick={() => test(r)} disabled={testing === r.id}>{testing === r.id ? "Sending…" : "Send test"}</button>
@@ -259,7 +259,7 @@ export default function Notifications() {
                     <button className={btnGhostCls} onClick={() => remove(r)}>Delete</button>
                   </span>
                 </div>
-                <p className="text-slate-500">{r.event_types.map((t) => LABELS[t] ?? t).join(" · ")}</p>
+                <p className="text-muted-foreground">{r.event_types.map((t) => LABELS[t] ?? t).join(" · ")}</p>
                 {testResult?.id === r.id && (testResult.ok
                   ? <p role="status" className="text-online">Test notification sent.</p>
                   : <ErrorBox message={`Test failed: ${testResult.error}`} />)}

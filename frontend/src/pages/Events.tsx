@@ -38,7 +38,7 @@ export default function Events() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Events</h1>
+      <h1 className="text-base font-semibold">Events</h1>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <input className={inputCls} type="search" placeholder="Search device, IP, MAC, values…" aria-label="Search events" value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className={inputCls} aria-label="Event type" value={type} onChange={(e) => { setType(e.target.value); setPage(0); }}>
@@ -54,21 +54,21 @@ export default function Events() {
       {data && (
         <Card>
           {data.items.length === 0 ? (
-            <p className="text-sm text-slate-500">No events match.</p>
+            <p className="text-sm text-muted-foreground">No events match.</p>
           ) : (
-            <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+            <ul className="divide-y divide-border">
               {data.items.map((e) => (
                 <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                   <span>
                     <span className="font-medium">{eventLabel(e.event_type)}</span>{" "}
                     {e.device_id ? (
-                      <Link to={`/devices/${e.device_id}`} className="text-emerald-600 hover:underline dark:text-emerald-400">{e.device_name}</Link>
+                      <Link to={`/devices/${e.device_id}`} className="text-branch hover:underline">{e.device_name}</Link>
                     ) : (
-                      <span className="text-slate-500">(deleted device)</span>
+                      <span className="text-muted-foreground">(deleted device)</span>
                     )}
-                    {(e.old_value || e.new_value) && <span className="text-slate-500"> · {e.old_value ?? "—"} → {e.new_value ?? "—"}</span>}
+                    {(e.old_value || e.new_value) && <span className="text-muted-foreground"> · {e.old_value ?? "—"} → {e.new_value ?? "—"}</span>}
                   </span>
-                  <span className="text-slate-500">{fullTime(e.timestamp)}{e.source ? ` · ${e.source}` : ""}</span>
+                  <span className="text-muted-foreground">{fullTime(e.timestamp)}{e.source ? ` · ${e.source}` : ""}</span>
                 </li>
               ))}
             </ul>
@@ -76,11 +76,11 @@ export default function Events() {
         </Card>
       )}
       {data && (
-        <div className="flex items-center justify-between text-sm text-slate-500">
+        <div className="flex items-center justify-between text-sm text-muted-foreground">
           <span>{data.total} event{data.total === 1 ? "" : "s"}</span>
           <span className="flex gap-2">
-            <button disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded-sm border border-slate-300 px-3 py-1 disabled:opacity-40 dark:border-slate-700">Previous</button>
-            <button disabled={(page + 1) * PAGE_SIZE >= data.total} onClick={() => setPage(page + 1)} className="rounded-sm border border-slate-300 px-3 py-1 disabled:opacity-40 dark:border-slate-700">Next</button>
+            <button disabled={page === 0} onClick={() => setPage(page - 1)} className="rounded-sm border border-input px-3 py-1 disabled:opacity-40">Previous</button>
+            <button disabled={(page + 1) * PAGE_SIZE >= data.total} onClick={() => setPage(page + 1)} className="rounded-sm border border-input px-3 py-1 disabled:opacity-40">Next</button>
           </span>
         </div>
       )}

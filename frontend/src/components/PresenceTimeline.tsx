@@ -21,7 +21,7 @@ export default function PresenceTimeline({ data }: { data: Presence }) {
       <div
         role="img"
         aria-label={summary}
-        className="relative h-9 w-full overflow-hidden rounded-md bg-slate-200 dark:bg-slate-800"
+        className="relative h-9 w-full overflow-hidden rounded-md bg-muted"
       >
         {data.segments.map((s, i) => (
           <div
@@ -33,7 +33,7 @@ export default function PresenceTimeline({ data }: { data: Presence }) {
           />
         ))}
       </div>
-      <div className="mt-1 flex justify-between text-xs text-slate-500" aria-hidden>
+      <div className="mt-1 flex justify-between text-xs text-muted-foreground" aria-hidden>
         {Array.from({ length: TICKS }, (_, i) => (
           <span key={i}>{label(start + (total * i) / (TICKS - 1))}</span>
         ))}

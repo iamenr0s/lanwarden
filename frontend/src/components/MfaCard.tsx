@@ -86,8 +86,8 @@ export default function MfaCard({ forced = false }: { forced?: boolean }) {
       {step.kind === "codes" && (
         <div className="space-y-3">
           <p className="text-sm font-medium">Save these recovery codes now. They are shown only once.</p>
-          <p className="text-sm text-slate-500">Each code works one time if you lose your authenticator. Store them somewhere safe, separate from your password.</p>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-1 rounded-md border border-slate-300 bg-slate-50 p-3 font-mono text-sm dark:border-slate-700 dark:bg-slate-950 sm:grid-cols-5">
+          <p className="text-sm text-muted-foreground">Each code works one time if you lose your authenticator. Store them somewhere safe, separate from your password.</p>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-1 rounded-md border border-input bg-muted p-3 font-mono text-sm sm:grid-cols-5">
             {step.codes.map((c) => <li key={c}>{c}</li>)}
           </ul>
           <div className="flex flex-wrap gap-2">
@@ -100,12 +100,12 @@ export default function MfaCard({ forced = false }: { forced?: boolean }) {
 
       {step.kind === "setup" && (
         <form onSubmit={enable} className="space-y-4">
-          <p className="text-sm text-slate-500">Scan this code with an authenticator app (any TOTP app works), then enter the 6-digit code it shows.</p>
+          <p className="text-sm text-muted-foreground">Scan this code with an authenticator app (any TOTP app works), then enter the 6-digit code it shows.</p>
           <div className="flex flex-wrap items-start gap-6">
             <QrCode value={step.uri} label="QR code for your authenticator app" />
             <div className="min-w-0 space-y-3 text-sm">
               <div>
-                <p className="text-slate-500">Can’t scan? Enter this key manually:</p>
+                <p className="text-muted-foreground">Can’t scan? Enter this key manually:</p>
                 <p className="mt-1 select-all break-all font-mono">{group(step.secret)}</p>
               </div>
               <Field label="Code from the app">
@@ -122,8 +122,8 @@ export default function MfaCard({ forced = false }: { forced?: boolean }) {
 
       {step.kind === "idle" && !auth.mfa_enabled && (
         <form onSubmit={start} className="space-y-3">
-          {forced && <p className="text-sm text-amber-700 dark:text-amber-400">This server requires two-step verification. Set it up to continue.</p>}
-          <p className="text-sm text-slate-500">Add a second step at sign-in: a 6-digit code from an authenticator app, on top of your password.</p>
+          {forced && <p className="text-sm text-warn">This server requires two-step verification. Set it up to continue.</p>}
+          <p className="text-sm text-muted-foreground">Add a second step at sign-in: a 6-digit code from an authenticator app, on top of your password.</p>
           <div className="max-w-xs">
             <Field label="Confirm your password">
               <input className={inputCls} type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required />
@@ -143,7 +143,7 @@ export default function MfaCard({ forced = false }: { forced?: boolean }) {
             </div>
           ) : (
             <form onSubmit={confirm} className="space-y-3">
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-muted-foreground">
                 {action === "disable" ? "Turning it off" : "Replacing your recovery codes"} needs your password and a current code (or a recovery code).
               </p>
               <div className="grid max-w-md gap-3 sm:grid-cols-2">

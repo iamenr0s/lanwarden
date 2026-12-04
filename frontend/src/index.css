@@ -1,23 +1,75 @@
 @import "tailwindcss";
+/* Self-hosted (CSP is default-src 'self'); the same face as BranchOps, built to keep I/l/1 and 0/O apart in IPs and MACs. */
+@import "@fontsource-variable/atkinson-hyperlegible-next";
 
 /* class-based dark mode, as in v3's darkMode: "class" */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* status colours used consistently across the UI */
-@theme {
-  --color-online: #22c55e;
-  --color-offline: #6b7280;
-  --color-warn: #f59e0b;
-  --color-down: #ef4444;
+/* Tokens shared with BranchOps: blue-slate "ink on paper" neutrals, one non-status accent (--branch). */
+:root {
+  --background: oklch(0.99 0.004 240);
+  --foreground: oklch(0.23 0.025 255);
+  --card: oklch(1 0 0);
+  --muted: oklch(0.96 0.007 250);
+  --muted-foreground: oklch(0.5 0.02 255);
+  --accent: oklch(0.95 0.01 250);
+  --border: oklch(0.9 0.01 250);
+  --input: oklch(0.9 0.01 250);
+  --branch: oklch(0.5 0.16 262);
+  --sidebar: oklch(0.97 0.006 250);
+
+  /* green online, red down, amber needs attention, grey offline. Dark enough for small text on white. */
+  --status-success: oklch(0.5 0.14 150);
+  --status-failure: oklch(0.52 0.2 27);
+  --status-pending: oklch(0.55 0.13 65);
+  --status-draft: oklch(0.52 0 0);
 }
 
-/* v4 defaults borders to currentColor; keep v3's gray-200 */
+.dark {
+  --background: oklch(0.19 0.015 255);
+  --foreground: oklch(0.95 0.005 250);
+  --card: oklch(0.22 0.016 255);
+  --muted: oklch(0.27 0.018 255);
+  --muted-foreground: oklch(0.73 0.015 250);
+  --accent: oklch(0.28 0.02 255);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --branch: oklch(0.72 0.13 262);
+  --sidebar: oklch(0.17 0.014 255);
+
+  --status-success: oklch(0.72 0.16 150);
+  --status-failure: oklch(0.7 0.19 25);
+  --status-pending: oklch(0.8 0.15 75);
+  --status-draft: oklch(0.65 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-branch: var(--branch);
+  --color-sidebar: var(--sidebar);
+  --color-online: var(--status-success);
+  --color-down: var(--status-failure);
+  --color-warn: var(--status-pending);
+  --color-offline: var(--status-draft);
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Atkinson draws heavier than system fonts; lighter named weights keep dense rows calm. */
+  --font-weight-medium: 460;
+  --font-weight-semibold: 560;
+  --font-weight-bold: 660;
+}
+
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--border);
   }
-}
-
-body {
-  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
 }

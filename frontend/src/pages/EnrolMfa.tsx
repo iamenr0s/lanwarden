@@ -11,7 +11,7 @@ export default function EnrolMfa() {
       <h1 className="flex items-center gap-3 text-2xl font-semibold"><Logo size={40} />LanWarden</h1>
       <MfaCard forced />
       <button
-        className="text-sm text-emerald-600 hover:underline dark:text-emerald-400"
+        className="text-sm text-branch hover:underline"
         onClick={async () => {
           await api("/auth/logout", { method: "POST" });
           await refresh();

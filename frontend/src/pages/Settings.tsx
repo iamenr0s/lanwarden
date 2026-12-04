@@ -79,7 +79,7 @@ export default function Settings() {
   // MFA must keep working even if that request is slow or fails.
   const account = (
     <>
-      <h1 className="text-2xl font-semibold">Settings</h1>
+      <h1 className="text-base font-semibold">Settings</h1>
       <AccountCard />
       <MfaCard />
     </>
@@ -119,13 +119,13 @@ export default function Settings() {
     <div className="max-w-3xl space-y-6">
       {account}
 
-      <form onSubmit={save} className="space-y-6">
+      <form onSubmit={save} className="space-y-4">
         {saveError && <ErrorBox message={saveError} />}
 
         <Card title="Networks">
           {data.detected_networks.length > 0 && (
             <div className="mb-4 text-sm">
-              <p className="mb-2 text-slate-500">
+              <p className="mb-2 text-muted-foreground">
                 {data.detection_ambiguous
                   ? "Several networks were detected — choose which ones to scan explicitly."
                   : "Detected network:"}
@@ -174,8 +174,8 @@ export default function Settings() {
             <Toggle label="mDNS + SSDP (model names)" checked={form.service_discovery_enabled} onChange={(v) => setForm({ ...form, service_discovery_enabled: v })} />
             <Toggle label="AdGuard Home" checked={form.adguard_discovery_enabled} onChange={(v) => setForm({ ...form, adguard_discovery_enabled: v })} />
           </div>
-          <p className="mt-3 text-xs text-slate-500">
-            AdGuard discovery needs the connection set up on the <Link to="/adguard" className="text-emerald-600 hover:underline dark:text-emerald-400">AdGuard page</Link>.
+          <p className="mt-3 text-xs text-muted-foreground">
+            AdGuard discovery needs the connection set up on the <Link to="/adguard" className="text-branch hover:underline">AdGuard page</Link>.
           </p>
         </Card>
 

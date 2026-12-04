@@ -1,69 +1,28 @@
 import type { SeriesPoint } from "../types";
 
-// Status colours used across the whole UI: green online, gray offline, amber new, red problem.
-export const COLORS = { online: "#22c55e", offline: "#6b7280", warn: "#f59e0b", down: "#ef4444", accent: "#10b981" };
-
-export interface Segment {
-  label: string;
-  value: number;
-  color: string;
-}
-
-/** Ring chart of parts of a whole, with a legend. The text legend is the accessible version of the ring. */
-export function Donut({ segments, centerLabel }: { segments: Segment[]; centerLabel: string }) {
-  const total = segments.reduce((s, x) => s + x.value, 0);
-  const R = 15.9155; // circumference 100, so a value's percentage is its dash length
-  let offset = 25; // start at 12 o'clock
-  const summary = total === 0 ? "No devices" : segments.map((s) => `${s.value} ${s.label.toLowerCase()}`).join(", ");
-
-  return (
-    <div className="flex items-center gap-5">
-      <svg viewBox="0 0 42 42" className="h-32 w-32 shrink-0" role="img" aria-label={summary}>
-        <circle cx="21" cy="21" r={R} fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="5" />
-        {total > 0 &&
-          segments.map((s) => {
-            if (s.value === 0) return null;
-            const pct = (s.value / total) * 100;
-            const el = (
-              <circle
-                key={s.label}
-                cx="21" cy="21" r={R} fill="none" stroke={s.color} strokeWidth="5"
-                strokeDasharray={`${pct} ${100 - pct}`} strokeDashoffset={offset}
-              />
-            );
-            offset -= pct;
-            return el;
-          })}
-        <text x="21" y="21.5" textAnchor="middle" fontSize="8" fontWeight="600" fill="currentColor">{total}</text>
-        <text x="21" y="27" textAnchor="middle" fontSize="3.2" fill="currentColor" opacity="0.6">{centerLabel}</text>
-      </svg>
-      <ul className="min-w-0 flex-1 space-y-1.5 text-sm">
-        {segments.map((s) => (
-          <li key={s.label} className="flex items-center gap-2">
-            <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-xs" style={{ background: s.color }} aria-hidden />
-            <span className="text-slate-500">{s.label}</span>
-            <span className="ml-auto pl-3 font-medium">{s.value}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+// The index.css status tokens, so SVG marks follow the theme: green online, grey offline, amber new, red problem.
+export const COLORS = {
+  online: "var(--status-success)",
+  offline: "var(--status-draft)",
+  idle: "color-mix(in oklab, var(--status-draft) 40%, transparent)",
+  warn: "var(--status-pending)",
+  down: "var(--status-failure)",
+};
 
 /** Horizontal proportional bars; the numbers are printed so colour is never the only signal. */
 export function BarList({ items }: { items: { label: string; value: number }[] }) {
   const max = Math.max(1, ...items.map((i) => i.value));
-  if (items.length === 0) return <p className="text-sm text-slate-500">No devices yet.</p>;
+  if (items.length === 0) return <p className="text-sm text-muted-foreground">No devices yet.</p>;
   return (
     <ul className="space-y-2 text-sm">
       {items.map((i) => (
         <li key={i.label}>
           <div className="mb-0.5 flex justify-between gap-3">
-            <span className={i.label === "Unclassified" ? "text-slate-500" : "capitalize"}>{i.label}</span>
+            <span className={i.label === "Unclassified" ? "text-muted-foreground" : "capitalize"}>{i.label}</span>
             <span className="font-medium">{i.value}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-            <div className="h-full rounded-full" style={{ width: `${(i.value / max) * 100}%`, background: COLORS.accent }} />
+          <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+            <div className="h-full rounded-full bg-foreground/70" style={{ width: `${(i.value / max) * 100}%` }} />
           </div>
         </li>
       ))}

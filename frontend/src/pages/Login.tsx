@@ -61,13 +61,13 @@ export default function Login({
     <div className="flex min-h-screen items-center justify-center p-4">
       <form
         onSubmit={submit}
-        className="w-full max-w-sm space-y-4 rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
+        className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-6"
       >
         <div className="flex items-center gap-2">
           <Logo size={48} />
           <h1 className="text-xl font-semibold">LanWarden</h1>
         </div>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-muted-foreground">
           {mfaToken
             ? "Enter the 6-digit code from your authenticator app, or one of your recovery codes."
             : setupRequired
@@ -108,7 +108,7 @@ export default function Login({
           {mfaToken ? "Verify" : setupRequired ? "Create account" : "Sign in"}
         </button>
         {mfaToken && (
-          <button type="button" className="w-full text-sm text-slate-500 hover:underline" onClick={() => { setMfaToken(null); setCode(""); setError(null); }}>
+          <button type="button" className="w-full text-sm text-muted-foreground hover:underline" onClick={() => { setMfaToken(null); setCode(""); setError(null); }}>
             Back
           </button>
         )}

@@ -20,7 +20,7 @@ type Tab = (typeof TABS)[number];
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex justify-between gap-4 py-2 text-sm">
-      <dt className="text-slate-500">{label}</dt>
+      <dt className="text-muted-foreground">{label}</dt>
       <dd className="text-right">{value ?? "—"}</dd>
     </div>
   );
@@ -36,10 +36,10 @@ export default function DeviceDetail() {
   const d = device.data;
 
   return (
-    <div className="space-y-6">
-      <Link to="/devices" className="text-sm text-emerald-600 hover:underline dark:text-emerald-400">← Devices</Link>
+    <div className="space-y-4">
+      <Link to="/devices" className="text-sm text-branch hover:underline">← Devices</Link>
       <header className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-semibold">{d.display_name}</h1>
+        <h1 className="text-base font-semibold">{d.display_name}</h1>
         <StatusBadge device={d} />
         {!d.is_known && (
           <button
@@ -50,11 +50,11 @@ export default function DeviceDetail() {
           </button>
         )}
       </header>
-      <p className="font-mono text-sm text-slate-500">
+      <p className="font-mono text-sm text-muted-foreground">
         {[d.hostname, d.current_ip, d.mac_address, d.effective_vendor].filter(Boolean).join(" · ") || "No details observed yet"}
       </p>
 
-      <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+      <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-border">
         {TABS.map((t) => (
           <button
             key={t}
@@ -62,7 +62,7 @@ export default function DeviceDetail() {
             aria-selected={tab === t}
             onClick={() => setTab(t)}
             className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium ${
-              tab === t ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-100"
+              tab === t ? "border-branch text-branch" : "border-transparent text-muted-foreground hover:text-foreground"
             }`}
           >
             {t}
@@ -72,7 +72,7 @@ export default function DeviceDetail() {
 
       {tab === "Overview" && (
         <Card>
-          <dl className="divide-y divide-slate-200 dark:divide-slate-800">
+          <dl className="divide-y divide-border">
             <Row label="First seen" value={fullTime(d.first_seen)} />
             <Row label="Last seen" value={`${fullTime(d.last_seen)} (${timeAgo(d.last_seen)})`} />
             <Row label="Last connection" value={fullTime(d.last_connection)} />
@@ -112,8 +112,8 @@ function PresenceTab({ id }: { id: number }) {
             onClick={() => setRange(r.id)}
             className={`rounded-full border px-3 py-1 text-sm ${
               range === r.id
-                ? "border-emerald-500 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                : "border-slate-300 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                ? "border-branch bg-branch/15 text-branch"
+                : "border-input text-muted-foreground hover:bg-accent"
             }`}
           >
             {r.label}
@@ -131,7 +131,7 @@ function PresenceTab({ id }: { id: number }) {
             <Stat label="Connections" value={String(data.session_count)} />
             <Stat label="Tracked for" value={duration(data.tracked_seconds)} />
           </dl>
-          {data.segments.length === 0 && <p className="mt-3 text-sm text-slate-500">Not seen online in this period.</p>}
+          {data.segments.length === 0 && <p className="mt-3 text-sm text-muted-foreground">Not seen online in this period.</p>}
         </Card>
       )}
     </div>
@@ -141,7 +141,7 @@ function PresenceTab({ id }: { id: number }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-slate-500">{label}</dt>
+      <dt className="text-muted-foreground">{label}</dt>
       <dd className="text-lg font-semibold">{value}</dd>
     </div>
   );
@@ -151,20 +151,20 @@ function NetworkTab({ id }: { id: number }) {
   const { data, error, loading } = useApi<NetworkHistory>(`/devices/${id}/network`);
   if (error) return <ErrorBox message={error} />;
   if (loading || !data) return <Loading />;
-  const empty = <p className="text-sm text-slate-500">Nothing recorded yet.</p>;
+  const empty = <p className="text-sm text-muted-foreground">Nothing recorded yet.</p>;
 
   return (
     <div className="space-y-4">
       <Card title="IP addresses">
         {data.addresses.length === 0 ? empty : (
-          <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+          <ul className="divide-y divide-border text-sm">
             {data.addresses.map((a) => (
               <li key={a.ip} className="flex flex-wrap items-center justify-between gap-2 py-2">
                 <span>
                   <span className="font-mono">{a.ip}</span>
-                  {a.current && <span className="ml-2 rounded-full bg-online/15 px-2 py-0.5 text-xs text-green-700 dark:text-green-400">current</span>}
+                  {a.current && <span className="ml-2 rounded-full bg-online/15 px-2 py-0.5 text-xs text-online">current</span>}
                 </span>
-                <span className="text-slate-500">{fullTime(a.first_seen)} → {fullTime(a.last_seen)}</span>
+                <span className="text-muted-foreground">{fullTime(a.first_seen)} → {fullTime(a.last_seen)}</span>
               </li>
             ))}
           </ul>
@@ -172,11 +172,11 @@ function NetworkTab({ id }: { id: number }) {
       </Card>
       <Card title="Observed hostnames">
         {data.names.length === 0 ? empty : (
-          <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+          <ul className="divide-y divide-border text-sm">
             {data.names.map((n) => (
               <li key={`${n.name}-${n.source}`} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span><span className="font-medium">{n.name}</span> <span className="text-slate-500">via {n.source}</span></span>
-                <span className="text-slate-500">last {timeAgo(n.last_seen)}</span>
+                <span><span className="font-medium">{n.name}</span> <span className="text-muted-foreground">via {n.source}</span></span>
+                <span className="text-muted-foreground">last {timeAgo(n.last_seen)}</span>
               </li>
             ))}
           </ul>
@@ -184,11 +184,11 @@ function NetworkTab({ id }: { id: number }) {
       </Card>
       <Card title={`Discovery sources (last ${data.observation_retention_days} days)`}>
         {data.sources.length === 0 ? empty : (
-          <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+          <ul className="divide-y divide-border text-sm">
             {data.sources.map((s) => (
               <li key={s.source} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span><span className="font-medium">{s.source}</span> <span className="text-slate-500">· {s.observations} sightings</span></span>
-                <span className="text-slate-500">first {timeAgo(s.first_observed)}, last {timeAgo(s.last_observed)}</span>
+                <span><span className="font-medium">{s.source}</span> <span className="text-muted-foreground">· {s.observations} sightings</span></span>
+                <span className="text-muted-foreground">first {timeAgo(s.first_observed)}, last {timeAgo(s.last_observed)}</span>
               </li>
             ))}
           </ul>
@@ -202,14 +202,14 @@ function Sessions({ id }: { id: number }) {
   const { data, error, loading } = useApi<DeviceSession[]>(`/devices/${id}/sessions`);
   if (error) return <ErrorBox message={error} />;
   if (loading || !data) return <Loading />;
-  if (!data.length) return <p className="text-sm text-slate-500">No sessions recorded yet.</p>;
+  if (!data.length) return <p className="text-sm text-muted-foreground">No sessions recorded yet.</p>;
   return (
     <Card>
       <table className="w-full text-left text-sm">
-        <thead className="text-xs uppercase text-slate-500">
+        <thead className="text-xs uppercase text-muted-foreground">
           <tr><th className="py-2">Connected</th><th>Disconnected</th><th>Duration</th></tr>
         </thead>
-        <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+        <tbody className="divide-y divide-border">
           {data.map((s) => (
             <tr key={s.id}>
               <td className="py-2">{fullTime(s.connected_at)}</td>
@@ -227,19 +227,19 @@ function Events({ id }: { id: number }) {
   const { data, error, loading } = useApi<Page<DeviceEvent>>(`/devices/${id}/events?limit=100`);
   if (error) return <ErrorBox message={error} />;
   if (loading || !data) return <Loading />;
-  if (!data.items.length) return <p className="text-sm text-slate-500">No events recorded yet.</p>;
+  if (!data.items.length) return <p className="text-sm text-muted-foreground">No events recorded yet.</p>;
   return (
     <Card>
-      <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+      <ul className="divide-y divide-border">
         {data.items.map((e) => (
           <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
             <span>
               <span className="font-medium">{eventLabel(e.event_type)}</span>
               {(e.old_value || e.new_value) && (
-                <span className="text-slate-500"> · {e.old_value ?? "—"} → {e.new_value ?? "—"}</span>
+                <span className="text-muted-foreground"> · {e.old_value ?? "—"} → {e.new_value ?? "—"}</span>
               )}
             </span>
-            <span className="text-slate-500">{fullTime(e.timestamp)}{e.source ? ` · ${e.source}` : ""}</span>
+            <span className="text-muted-foreground">{fullTime(e.timestamp)}{e.source ? ` · ${e.source}` : ""}</span>
           </li>
         ))}
       </ul>
@@ -253,8 +253,8 @@ function AdGuardTab({ id }: { id: number }) {
   if (loading || !data) return <Loading />;
   if (!data.configured)
     return (
-      <p className="text-sm text-slate-500">
-        AdGuard Home is not configured. <Link to="/adguard" className="text-emerald-600 hover:underline dark:text-emerald-400">Set it up</Link> to see DNS activity for this device.
+      <p className="text-sm text-muted-foreground">
+        AdGuard Home is not configured. <Link to="/adguard" className="text-branch hover:underline">Set it up</Link> to see DNS activity for this device.
       </p>
     );
   if (!data.available) return <ErrorBox message={`AdGuard Home: ${data.error?.message ?? "unavailable"}`} />;
@@ -262,7 +262,7 @@ function AdGuardTab({ id }: { id: number }) {
   return (
     <div className="space-y-4">
       <Card title="Client">
-        <dl className="divide-y divide-slate-200 dark:divide-slate-800">
+        <dl className="divide-y divide-border">
           <Row label="Known to AdGuard" value={data.recognized ? `Yes — “${data.client_name}”` : "No persistent client entry"} />
           {data.client_ids.length > 0 && <Row label="Identifiers" value={<span className="font-mono text-xs">{data.client_ids.join(", ")}</span>} />}
           <Row label="Queries (AdGuard stats window)" value={data.stats_queries ?? "not reported"} />
@@ -272,11 +272,11 @@ function AdGuardTab({ id }: { id: number }) {
       </Card>
       {data.top_domains.length > 0 && (
         <Card title="Top domains (recent sample)">
-          <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+          <ul className="divide-y divide-border text-sm">
             {data.top_domains.map((t) => (
               <li key={t.domain} className="flex justify-between gap-3 py-1.5">
                 <span className="min-w-0 truncate font-mono text-xs">{t.domain}</span>
-                <span className="text-slate-500">{t.count}</span>
+                <span className="text-muted-foreground">{t.count}</span>
               </li>
             ))}
           </ul>
@@ -284,15 +284,15 @@ function AdGuardTab({ id }: { id: number }) {
       )}
       {data.recent.length > 0 && (
         <Card title="Recent queries">
-          <ul className="divide-y divide-slate-200 text-sm dark:divide-slate-800">
+          <ul className="divide-y divide-border text-sm">
             {data.recent.map((q, i) => (
               <li key={i} className="flex items-center justify-between gap-3 py-1.5">
                 <span className="min-w-0 truncate">
                   <span className="font-mono text-xs">{q.domain}</span>
-                  {q.type && <span className="ml-2 text-xs text-slate-500">{q.type}</span>}
+                  {q.type && <span className="ml-2 text-xs text-muted-foreground">{q.type}</span>}
                 </span>
-                <span className="flex shrink-0 items-center gap-2 text-slate-500">
-                  {q.blocked && <span className="rounded-full bg-down/15 px-2 py-0.5 text-xs text-red-600 dark:text-red-400">blocked</span>}
+                <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
+                  {q.blocked && <span className="rounded-full bg-down/15 px-2 py-0.5 text-xs text-down">blocked</span>}
                   {timeAgo(q.time)}
                 </span>
               </li>
@@ -300,7 +300,7 @@ function AdGuardTab({ id }: { id: number }) {
           </ul>
         </Card>
       )}
-      {data.sample_size === 0 && <p className="text-sm text-slate-500">No queries from this device in AdGuard’s query log.</p>}
+      {data.sample_size === 0 && <p className="text-sm text-muted-foreground">No queries from this device in AdGuard’s query log.</p>}
     </div>
   );
 }
@@ -372,7 +372,7 @@ function DeviceSettings({ device, onSaved }: { device: Device; onSaved: (d: Devi
         </div>
       </Card>
       <Card title="Notes">
-        <textarea className={inputCls} rows={4} maxLength={2000} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} aria-label="Notes" />
+        <textarea className={`${inputCls} h-auto py-2`} rows={4} maxLength={2000} value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} aria-label="Notes" />
       </Card>
       <div className="flex items-center gap-3">
         <button className={btnCls} disabled={busy}>Save</button>

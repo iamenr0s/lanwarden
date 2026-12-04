@@ -32,9 +32,9 @@ export default function AdGuardCard() {
             <span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full ${dot}`} aria-hidden />
             {text}
           </p>
-          {sub && <p className="mt-1 text-slate-500">{sub}</p>}
+          {sub && <p className="mt-1 text-muted-foreground">{sub}</p>}
         </div>
-        <Link to="/adguard" className="shrink-0 text-sm text-emerald-600 hover:underline dark:text-emerald-400">
+        <Link to="/adguard" className="shrink-0 text-sm text-branch hover:underline">
           {data?.configured ? "Manage" : "Set up"}
         </Link>
       </div>
