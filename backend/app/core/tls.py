@@ -59,7 +59,7 @@ def ensure_selfsigned(data_dir: Path, names: list[str], days: int = VALID_DAYS) 
         except ValueError:
             pass  # unreadable: regenerate
 
-    key = ec.generate_private_key(ec.SECP256R1())
+    key = ec.generate_private_key(ec.SECP384R1())
     now = datetime.now(timezone.utc)
     subject = x509.Name([
         x509.NameAttribute(NameOID.COMMON_NAME, "LanWarden"),
