@@ -1,6 +1,6 @@
 # dev tools are version ranges; only the runtime set (requirements.txt) is hash-pinned
 -r requirements.in
-pytest>=8
+pytest>=9.2.0
 pytest-cov>=5
 ruff>=0.6
 bandit>=1.7
